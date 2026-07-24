@@ -14,8 +14,6 @@
 
 pragma solidity ^0.8.0;
 
-import "@openzeppelin/contracts/utils/math/SafeMath.sol";
-
 import "./interfaces/IRateProvider.sol";
 import "./interfaces/IStockOracle.sol";
 
@@ -40,7 +38,7 @@ contract StockOracleRateProvider is IRateProvider {
     constructor(IStockOracle feed, bytes32 _priceId) {
         pricefeed = feed;
         priceId = _priceId;
-        _scalingFactor = 10**SafeMath.sub(18, feed.decimals());
+        _scalingFactor = 10 ** (18 - feed.decimals());
     }
 
     /**
