@@ -6,6 +6,17 @@ pragma solidity ^0.8.0;
  * @notice Minimal interface for the Monad StockOracle price feed (e.g. BIL)
  */
 interface IStockOracle {
+    // Trading state of the underlying venue at the time the quote was produced. UNKNOWN and CLOSED are the
+    // states in which no quote is being made; the other four are sessions where the underlying trades.
+    enum Session {
+        UNKNOWN,
+        PRE_MARKET,
+        REGULAR,
+        POST_MARKET,
+        OVERNIGHT,
+        CLOSED
+    }
+
     struct PricePayload {
         int128 price;
         int128 bestBid;
